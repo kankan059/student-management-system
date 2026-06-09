@@ -1,0 +1,806 @@
+/* ==========================================
+   GLOBAL ROOT SETTINGS & COLOR PALETTE
+   ========================================== */
+:root {
+    --primary-dark: #007979;   /* Deep Teal */
+    --primary-bright: #24B1B1; /* Vivid Teal */
+    --bg-light: #FFF0E4;       /* Soft Cream Base */
+    --accent-warm: #FFE0C5;    /* Warm Peach Highlight */
+    --text-dark: #1a2e2e;      /* Contrast Charcoal */
+    --surface: #ffffff;        /* Pure White for Containers */
+    --text-muted: #7f8c8d;     /* System Gray */
+}
+
+/* Base Document Defaults */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    width: 100%;
+}
+
+/* Master Layout Framework */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Content Area Configuration */
+.main-content-pane {
+    flex-grow: 1;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   TOP HEADER RIBBON CONTAINER
+   ========================================== */
+.top-header-ribbon {
+    background-color: var(--surface);
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 121, 121, 0.04);
+    margin-bottom: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--accent-warm);
+}
+
+.top-header-ribbon h2 {
+    margin: 0;
+    color: var(--primary-dark) !important;
+}
+
+.top-header-ribbon span {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Connection Tag Component */
+.server-status-tag {
+    background-color: var(--bg-light);
+    color: var(--primary-dark);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    border: 1px solid var(--accent-warm);
+}
+
+/* ==========================================
+   METRICS SUMMARY CARD ELEMENT GRID
+   ========================================== */
+.metrics-summary-grid {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.metric-card-box {
+    flex: 1;
+    background-color: var(--surface);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 121, 121, 0.04);
+    border-top: 4px solid var(--primary-dark);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0, 121, 121, 0.08);
+}
+
+/* Color track shifts using specific class extensions */
+.metric-card-box.courses-card {
+    border-top-color: var(--primary-bright);
+}
+
+.metric-card-box.finance-card {
+    border-top-color: var(--text-dark);
+}
+
+.metric-card-box h4 {
+    margin: 0 0 12px 0;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.8px;
+}
+
+.metric-card-box .metric-value-text {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--primary-dark);
+    margin: 0;
+}
+
+.metric-card-box.finance-card .metric-value-text {
+    color: var(--text-dark);
+}
+
+/* ==========================================
+   CORE CONTENT CARD INFRASTRUCTURE
+   ========================================== */
+.content-card-panel {
+    background-color: var(--surface);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 121, 121, 0.04);
+    border: 1px solid var(--accent-warm);
+}
+
+.content-card-panel h3 {
+    margin-top: 0;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--bg-light);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.content-card-panel p {
+    color: var(--text-dark);
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* Notice box highlighting system comments */
+.instruction-highlight-box {
+    background-color: var(--bg-light);
+    border-left: 4px solid var(--primary-bright);
+    padding: 12px 18px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+
+
+
+/* navbar */
+/* ==========================================
+   VERTICAL SIDEBAR NAVBAR INFRASTRUCTURE
+   ========================================== */
+
+/* Hidden by default on desktop computers view screens */
+.mobile-toggle-header {
+    display: none;
+}
+
+/* Sidebar layout specification rules */
+nav {
+    width: 270px;
+    background-color: var(--primary-dark);
+    color: #ffffff;
+    padding: 30px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 4px 0 12px rgba(0, 121, 121, 0.15);
+    position: fixed; /* Holds bar steadily on the left axis */
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1000;
+}
+
+/* Sidebar Structural Top Title Brand Panel */
+.sidebar-brand-title {
+    color: var(--accent-warm);
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    padding-left: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 15px;
+}
+
+/* Structural adjustment for the Main Content frame to prevent overlap */
+.main-content-pane {
+    flex-grow: 1;
+    padding: 40px;
+    box-sizing: border-box;
+    margin-left: 270px; /* Perfectly pushes data container outside the left sidebar zone */
+    max-width: calc(100% - 270px);
+}
+
+/* Horizontal link formatting matrices */
+nav a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 15px;
+    border-radius: 6px;
+    transition: all 0.2s ease-in-out;
+    display: block;
+}
+
+nav a:hover {
+    background-color: var(--primary-bright);
+    color: #ffffff;
+    padding-left: 20px;
+}
+
+/* Log out structural element configuration */
+nav a.logout-action-item {
+    background-color: rgba(0, 0, 0, 0.2);
+    color: var(--accent-warm);
+    margin-top: auto; /* Pushes element tightly to the base bottom area of sidebar */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+nav a.logout-action-item:hover {
+    background-color: #c0392b;
+    color: #ffffff;
+}
+
+.nav-separator {
+    display: none; /* Keeps native line hidden clean */
+}
+
+/* ==========================================
+   RESPONSIVE LAYOUT MATRIX & TOGGLE MENU
+   ========================================== */
+
+/* Tablet Optimization Shifts */
+@media screen and (max-width: 992px) {
+    .metrics-summary-grid {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .metric-card-box {
+        flex: calc(50% - 15px);
+    }
+}
+
+/* Mobile Screens Compression Engine Layout rules */
+@media screen and (max-width: 768px) {
+    
+    /* Reveal Mobile Toggle Ribbon Bar */
+    .mobile-toggle-header {
+        display: flex;
+        background-color: var(--primary-dark);
+        color: #ffffff;
+        padding: 15px 20px;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1100;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    
+    .mobile-toggle-header strong {
+        color: var(--accent-warm);
+        font-size: 16px;
+        letter-spacing: 0.5px;
+    }
+
+    /* Slick Mobile Hamburger Interactive Controller Button */
+    .menu-toggle-btn {
+        background-color: var(--primary-bright);
+        color: #ffffff;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 4px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    /* Transform Sidebar overlay on small screens */
+    nav {
+        position: fixed;
+        top: 60px; /* Fits right underneath the mobile ribbon bar header */
+        left: -100%; /* Fully hidden off-screen left by default */
+        width: 100%;
+        height: calc(100vh - 60px);
+        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: none;
+        padding: 20px;
+    }
+
+    .sidebar-brand-title {
+        display: none; /* Redundant on small viewports */
+    }
+
+    /* JS Dynamic Toggled Class to project sidebar directly onto the screen viewport */
+    nav.show-mobile-sidebar {
+        left: 0; 
+    }
+
+    /* Reset Main container shifts back to standard fullscreen parameters */
+    .main-content-pane {
+        margin-left: 0 !important;
+        max-width: 100% !important;
+        padding: 20px 15px;
+    }
+
+    .top-header-ribbon {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .metric-card-box {
+        flex: 1 1 100%;
+    }
+    
+    nav a.logout-action-item {
+        margin-top: 20px; /* Adds consistent spacing gap */
+    }
+}
+
+
+
+/* ==========================================
+   GLOBAL FORMS, TABLES & CRUD UI MODULES
+   ========================================== */
+
+/* Clean Alert Message Banners */
+.alert-msg {
+    padding: 12px 20px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.alert-msg.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.alert-msg.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Fieldset and Legend Layouts */
+fieldset {
+    background-color: var(--surface);
+    border: 1px solid var(--accent-warm);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0, 121, 121, 0.02);
+}
+legend {
+    background-color: var(--primary-dark);
+    color: #ffffff;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Horizontal Inline Form Layout */
+.crud-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Modern Input Controls */
+.crud-form input[type="text"],
+.crud-form input[type="password"],
+.crud-form input[type="email"] {
+    flex: 1;
+    min-width: 160px;
+    padding: 10px 14px;
+    border: 1px solid var(--accent-warm);
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: var(--text-dark);
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+}
+.crud-form input:focus {
+    outline: none;
+    border-color: var(--primary-bright);
+}
+
+/* Button UI Components */
+.btn-primary {
+    background-color: var(--primary-dark);
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.btn-primary:hover {
+    background-color: var(--primary-bright);
+}
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-dark);
+    border: 1px solid var(--primary-dark);
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+    background-color: var(--accent-warm);
+}
+
+/* High-Readability Interactive Data Tables */
+.data-table-container {
+    background-color: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--accent-warm);
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 121, 121, 0.04);
+    margin-top: 20px;
+}
+.custom-grid-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+.custom-grid-table th {
+    background-color: var(--primary-dark);
+    color: #ffffff;
+    padding: 14px 16px;
+    font-weight: 600;
+}
+.custom-grid-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--bg-light);
+    color: var(--text-dark);
+}
+.custom-grid-table tr:last-child td {
+    border-bottom: none;
+}
+.custom-grid-table tr:hover td {
+    background-color: var(--bg-light);
+}
+
+/* Table Link Actions */
+.table-action-link {
+    color: var(--primary-dark);
+    text-decoration: none;
+    font-weight: 600;
+}
+.table-action-link:hover {
+    color: var(--primary-bright);
+    text-decoration: underline;
+}
+.table-action-link.delete-link {
+    color: #c0392b;
+}
+.table-action-link.delete-link:hover {
+    color: #e74c3c;
+}
+
+/* Mobile Adjustments for Form Blocks */
+@media screen and (max-width: 768px) {
+    .crud-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .crud-form input, .btn-primary, .btn-secondary {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .data-table-container {
+        overflow-x: auto; /* Adds horizontal scrolling on tiny mobile displays */
+    }
+}
+
+
+
+/* ==========================================
+   ATTENDANCE & DATE SELECTION UI MODULES
+   ========================================== */
+
+/* Layout alignment for labels inside filter bars */
+.crud-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+/* Specific styling for HTML5 date picker elements */
+.crud-form input[type="date"] {
+    padding: 9px 14px;
+    border: 1px solid var(--accent-warm);
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: var(--text-dark);
+    font-size: 14px;
+    font-family: inherit;
+}
+.crud-form input[type="date"]:focus {
+    outline: none;
+    border-color: var(--primary-bright);
+}
+
+/* Custom design formatting for checkbox cells */
+.checkbox-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.checkbox-container input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-dark); /* Forces browser to apply our custom teal accent to the checkbox */
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   MARKS ENTRY & DROPDOWN CONTROL MODULES
+   ========================================== */
+
+/* Modern layout mapping for dropdown select option containers */
+.crud-form select {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px 14px;
+    border: 1px solid var(--accent-warm);
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: var(--text-dark);
+    font-size: 14px;
+    cursor: pointer;
+}
+.crud-form select:focus {
+    outline: none;
+    border-color: var(--primary-bright);
+}
+
+/* Specific styling for raw HTML numeric input blocks */
+.crud-form input[type="number"] {
+    flex: 1;
+    min-width: 120px;
+    padding: 10px 14px;
+    border: 1px solid var(--accent-warm);
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: var(--text-dark);
+    font-size: 14px;
+}
+.crud-form input[type="number"]:focus {
+    outline: none;
+    border-color: var(--primary-bright);
+}
+
+/* Form highlight labels config */
+.form-label-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 180px;
+}
+
+
+/* ==========================================
+   REPORT CENTER & EXPORT LIST CARDS MODULES
+   ========================================== */
+
+/* Clean presentation wrapper to override default bullets layout */
+.report-list-container {
+    list-style: none;
+    padding: 0;
+    margin: 25px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Individual reporting row block layout cards */
+.report-item-card {
+    background-color: var(--surface);
+    border: 1px solid var(--accent-warm);
+    border-radius: 10px;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 12px rgba(0, 121, 121, 0.02);
+    transition: transform 0.2s ease;
+}
+.report-item-card:hover {
+    transform: translateX(4px); /* Adds a subtle horizontal slide interaction on hover */
+}
+
+/* Informational text formatting container inside report item */
+.report-meta-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.report-meta-details strong {
+    font-size: 16px;
+    color: var(--primary-dark);
+}
+.report-meta-details span {
+    font-size: 14px;
+    color: var(--text-dark);
+    opacity: 0.8;
+}
+
+/* Mobile responsive collapsing for reporting cards */
+@media screen and (max-width: 768px) {
+    .report-item-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+}
+
+
+/* ==========================================
+   AUTHENTICATION & PORTAL CENTERED LAYOUTS
+   ========================================== */
+
+/* Fullscreen wrapper to center the login container vertically and horizontally */
+.auth-screen-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Centralized login card container block */
+.auth-card-panel {
+    background-color: var(--surface);
+    border: 1px solid var(--accent-warm);
+    border-radius: 12px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 24px rgba(0, 121, 121, 0.05);
+    box-sizing: border-box;
+}
+.auth-card-panel h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: var(--primary-dark);
+    text-align: center;
+    font-size: 24px;
+}
+
+/* Vertical stacking for form elements inside auth view */
+.auth-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.auth-form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* Vertically stacked inputs sizing adjustments */
+.auth-form-group input {
+    padding: 12px 14px;
+    border: 1px solid var(--accent-warm);
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: var(--text-dark);
+    box-sizing: border-box;
+    width: 100%;
+    transition: border-color 0.2s ease;
+}
+.auth-form-group input:focus {
+    outline: none;
+    border-color: var(--primary-bright);
+}
+
+/* Footer hyperlink navigation hooks placement styling */
+.auth-footer-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--primary-dark);
+    text-decoration: none;
+    font-weight: 600;
+}
+.auth-footer-link:hover {
+    color: var(--primary-bright);
+    text-decoration: underline;
+}
+
+
+
+/* ==========================================
+   STUDENT PROFILE VIEW DESCRIPTIVE TABLES
+   ========================================== */
+
+/* Modern styling for non-interactive read-only profile data tables */
+.profile-info-table {
+    width: 100%;
+    max-width: 600px;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+.profile-info-table td {
+    padding: 12px 16px;
+    font-size: 15px;
+    border-bottom: 1px solid var(--bg-light);
+    color: var(--text-dark);
+}
+.profile-info-table tr:last-child td {
+    border-bottom: none; /* Removes the bottom line from the last row */
+}
+.profile-info-table td strong {
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   STUDENT ATTENDANCE PERFORMANCE SCORING MODULE
+   ========================================== */
+
+/* Layout arrangement for the horizontal scorecard items */
+.score-flex-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 10px 0;
+}
+.score-flex-box p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text-dark);
+}
+
+/* Status cell textual styling badges */
+.status-badge {
+    font-weight: 700;
+}
+.status-badge.present {
+    color: var(--primary-dark); /* Using dark teal for active presence */
+}
+.status-badge.absent {
+    color: #c0392b; /* Smooth dark crimson for absence logs */
+}
+
+/* Global Print layout engine override behavior */
+@media print {
+    nav, .mobile-toggle-header, .no-print-btn {
+        display: none !important;
+    }
+    .main-content-pane {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+    fieldset {
+        border-color: #7f8c8d !important;
+        box-shadow: none !important;
+    }
+}
