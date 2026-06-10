@@ -804,3 +804,24 @@ legend {
         box-shadow: none !important;
     }
 }
+
+
+
+/* ==========================================
+   NAVIGATION AND RETROSPECTIVE CONTROL LINKS
+   ========================================== */
+
+/* Styles regular back-navigation anchors into functional secondary buttons */
+.back-nav-link {
+    display: inline-block;
+    color: var(--primary-dark);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    transition: color 0.2s ease;
+}
+.back-nav-link:hover {
+    color: var(--primary-bright);
+    text-decoration: underline;
+}

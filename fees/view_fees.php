@@ -61,17 +61,17 @@ if ($student_result->num_rows == 1) {
                     <table class="profile-info-table">
                         <tr>
                             <td><strong>Total Course Tuition Fee:</strong></td>
-                            <td>$<?php echo number_format($ledger_data['total_fee'], 2); ?></td>
+                            <td>₹<?php echo number_format($ledger_data['total_fee'], 2); ?></td>
                         </tr>
                         <tr>
                             <td><strong>Total Amount Transacted/Paid:</strong></td>
-                            <td style="color: var(--primary-dark); font-weight: 600;">$<?php echo number_format($ledger_data['amount_paid'], 2); ?></td>
+                            <td style="color: var(--primary-dark); font-weight: 600;">₹<?php echo number_format($ledger_data['amount_paid'], 2); ?></td>
                         </tr>
                         <tr>
                             <td><strong>Net Outstanding Pending Due:</strong></td>
                             <td>
                                 <strong style="color: <?php echo ($pending_balance > 0) ? '#c0392b' : 'var(--primary-dark)'; ?>;">
-                                    $<?php echo number_format($pending_balance, 2); ?>
+                                    ₹<?php echo number_format($pending_balance, 2); ?>
                                 </strong>
                             </td>
                         </tr>

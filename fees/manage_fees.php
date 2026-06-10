@@ -122,7 +122,7 @@ $ledger_result = $conn->query($ledger_sql);
                 </form>
             </fieldset>
 
-            <h3>Aggregated System Fee Balances</h3>
+            <h3> System Fee Balances</h3>
             
             <div class="data-table-container">
                 <table class="custom-grid-table">
@@ -144,11 +144,11 @@ $ledger_result = $conn->query($ledger_sql);
                                 <tr>
                                     <td><?php echo $row['student_id']; ?></td>
                                     <td><?php echo htmlspecialchars($row['student_name']); ?></td>
-                                    <td>$<?php echo number_format($row['total_fee'], 2); ?></td>
-                                    <td>$<?php echo number_format($row['amount_paid'], 2); ?></td>
+                                    <td>₹<?php echo number_format($row['total_fee'], 2); ?></td>
+                                    <td>₹<?php echo number_format($row['amount_paid'], 2); ?></td>
                                     <td>
                                         <strong style="color: <?php echo ($pending > 0) ? '#c0392b' : 'var(--primary-dark)'; ?>;">
-                                            $<?php echo number_format($pending, 2); ?>
+                                            ₹<?php echo number_format($pending, 2); ?>
                                         </strong>
                                     </td>
                                     <td><?php echo $row['payment_date'] ? $row['payment_date'] : 'No Transactions'; ?></td>

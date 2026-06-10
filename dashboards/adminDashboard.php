@@ -76,8 +76,8 @@ if ($hour < 12) {
                 </div>
 
                 <div class="metric-card-box finance-card">
-                    <h4>Aggregated Fees Collected</h4>
-                    <p class="metric-value-text">$<?php echo number_format($total_collected_fees, 2); ?></p>
+                    <h4>Fees Collected</h4>
+                    <p class="metric-value-text">₹<?php echo number_format($total_collected_fees, 2); ?></p>
                 </div>
 
             </div>

@@ -49,37 +49,56 @@ if ($result->num_rows == 1) {
     exit();
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Edit Student Info</title>
+    <link rel="stylesheet" href="../styles/index.css">
 </head>
 <body>
-    <h2>Edit Student Information</h2>
 
-    <a href="manageStudent.php">Back to Student Directory</a>
-    <br><br>
+    <div class="dashboard-container">
+        <div class="main-content-pane">
+            
+            <h2>Edit Student Information</h2>
 
-    <?php if(!empty($message)) { echo "<p style='color:green;'>$message</p>"; } ?>
-    <?php if(!empty($error)) { echo "<p style='color:red;'>$error</p>"; } ?>
+            <a href="manageStudent.php" class="back-nav-link">← Back to Student Directory</a>
 
-    <fieldset>
-        <legend>Modify Profile for Account: <?php echo htmlspecialchars($target_username); ?></legend>
-        <form action="edit_student.php?username=<?php echo urlencode($target_username); ?>" method="POST">
+            <?php if(!empty($message)): ?>
+                <div class="alert-msg success"><?php echo $message; ?></div>
+            <?php endif; ?>
             
-            <label>Full Name:</label><br>
-            <input type="text" name="name" value="<?php echo htmlspecialchars($student['name']); ?>" required><br><br>
-            
-            <label>Email Address:</label><br>
-            <input type="email" name="email" value="<?php echo htmlspecialchars($student['email']); ?>" required><br><br>
-            
-            <label>Phone Number:</label><br>
-            <input type="text" name="phone" value="<?php echo htmlspecialchars($student['phone']); ?>" required><br><br>
-            
-            <button type="submit" name="update_student">Update Records</button>
-        </form>
-    </fieldset>
+            <?php if(!empty($error)): ?>
+                <div class="alert-msg error"><?php echo $error; ?></div>
+            <?php endif; ?>
+
+            <fieldset>
+                <legend>Modify Profile for Account: <?php echo htmlspecialchars($target_username); ?></legend>
+                
+                <form action="edit_student.php?username=<?php echo urlencode($target_username); ?>" method="POST">
+                    
+                    <div class="auth-form-group">
+                        <label>Full Name:</label>
+                        <input type="text" name="name" value="<?php echo htmlspecialchars($student['name']); ?>" placeholder="Enter full profile name" required>
+                    </div>
+                    
+                    <div class="auth-form-group">
+                        <label>Email Address:</label>
+                        <input type="email" name="email" value="<?php echo htmlspecialchars($student['email']); ?>" placeholder="name@example.com" required>
+                    </div>
+                    
+                    <div class="auth-form-group">
+                        <label>Phone Number:</label>
+                        <input type="text" name="phone" value="<?php echo htmlspecialchars($student['phone']); ?>" placeholder="Enter active mobile number" required>
+                    </div>
+                    
+                    <button type="submit" name="update_student" class="btn-primary" style="margin-top: 15px; min-width: 180px;">Update Records</button>
+                </form>
+            </fieldset>
+
+        </div>
+    </div>
+
 </body>
 </html>
